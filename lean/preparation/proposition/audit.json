@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At heights zero, one and two there are too few adjacent pairs for two defects. Every height used by C1 is at least four.",
+      "clause": "array-and-exact-count",
+      "conclusion": "Nat.card gives the number a(n) of admitted colorings on the width-one rectangle.",
+      "definitions": "Fin n × Fin 1 gives one cell at every row and Fin 4 supplies labels zero through three.",
+      "dependencies": "The count refers to the local defect sum and canonical order on the same cell-coloring function.",
+      "hypotheses": "The subtype imposes defects f = 2 jointly with canonical f, as required by the OEIS NAME.",
+      "nonvacuity": "For each height at least four, use three initial zeros followed by alternating ones and zeros. Exactly the first two bonds are monochromatic.",
+      "quantifiers": "For each height the finite subtype ranges over every function from the n cells to the four available labels.",
+      "scope_and_credit": "The counted family comes from the NAME in R. H. Hardin’s A229755. The width is fixed at one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index set is empty for heights zero and one. The interval of indices contains no wraparound bond.",
+      "clause": "free-adjacency",
+      "conclusion": "The indicator sum counts exactly the monochromatic free vertical bonds, and the subtype requires the sum to be two.",
+      "definitions": "At width one the horizontal and both diagonal directions require a second column. The two endpoint definitions use column zero.",
+      "dependencies": "The lowerRow and nextRow maps give in-bounds row indices to the Fin sum that defines defects.",
+      "hypotheses": "Only equality of endpoint colors contributes one to the natural-number sum.",
+      "nonvacuity": "The initial three zeros in a word followed by alternating ones and zeros realize two adjacent monochromatic bonds.",
+      "quantifiers": "Each bond is indexed once by i in Fin (n − 1), and joins rows i and i + 1.",
+      "scope_and_credit": "Hardin’s NAME supplies the full table adjacency. The width-one specialization gives the consecutive-row path.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a nonempty word the first label must be zero. A label that never occurs triggers no obligation of its own.",
+      "clause": "row-major-color-introduction",
+      "conclusion": "The counted words have increasing first appearances of their used labels and can use any initial segment of the four labels.",
+      "definitions": "The inverse of finProdFinEquiv flattens the cells in row-major order, which is the increasing row order at width one.",
+      "dependencies": "The local definition uses the Fin order and finProdFinEquiv. The count checks canonical order and the defect sum on the same word.",
+      "hypotheses": "The implication is triggered by each occurring color and compares every strictly smaller label.",
+      "nonvacuity": "Three initial zeros and then alternating ones and zeros satisfy the order condition and produce exactly two monochromatic bonds.",
+      "quantifiers": "For each index i and each strictly smaller label b, there must be an earlier index j with label b.",
+      "scope_and_credit": "The row-major convention is Hardin’s. The fixed TrureTuring statement uses the same canonical count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Height ten is included, height nine lies outside the premise, and the smallest lagged height at n = 10 is four.",
+      "clause": "universal-height-threshold",
+      "conclusion": "The implication runs from the lower bound on height to the recurrence equality, giving the positive C1 conjecture.",
+      "definitions": "The source uses positive array dimensions. At fixed width one the height is the only variable index.",
+      "dependencies": "The threshold uses natural order. The positive lagged heights keep natural subtraction from truncating any index.",
+      "hypotheses": "The source n > 9 is equivalent on the natural numbers to the manuscript and Lean premise 10 ≤ n.",
+      "nonvacuity": "Every integer height construed as a natural number from ten onward satisfies the premise, including the first height ten.",
+      "quantifiers": "The Lean target universally binds a natural height n and assumes 10 ≤ n for the equality at that height.",
+      "scope_and_credit": "The first empirical FORMULA line supplies the bound. Widths two through seven have their own statements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 10 the earlier heights run from nine down to four. Integer subtraction preserves the three negative terms.",
+      "clause": "integer-recurrence",
+      "conclusion": "The count at n is on the left. The signed coefficients at lags one to six are 12, −57, 136, −171, 108 and −27.",
+      "definitions": "Each a(n − j) is the same canonical width-one cardinality at height n − j. The equality uses the integers.",
+      "dependencies": "The frozen target imports Mathlib and defines the count locally. The proof citation uses the fixed KingTwoColumnOne.result.",
+      "hypotheses": "The premise is 10 ≤ n. Every count on both sides uses exactly two monochromatic bonds and canonical order.",
+      "nonvacuity": "The equality has well-defined finite counts at every term for n ≥ 10, and each of those heights admits a canonical coloring with two defects.",
+      "quantifiers": "At each admitted n the equality relates the count at that height to the six earlier counts.",
+      "scope_and_credit": "Hardin’s entry records this as empirical. The TrureTuring theorem proves the full first-column recurrence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b69efaef7af120d71ef9cafc12e458cd15cec50764d78746d1a36a08d3d1daa8",
+  "repository": "lean4human/L4H-20261210-124610-E25A-hardin-a229755-one-column-two-defect-recurrence",
+  "reviewer_operation": "site-review-_9ds344VcsIeWSVGhy5CZ8AW4jromW8Y8H9Bx_iJHc8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS NAME and the entire first empirical FORMULA line supply the array domain, adjacency, exact defect count, color introduction order, height bound and signed recurrence. The five clauses anchor those obligations in the frozen manuscript and Lean target. OEIS identifies A229665 as the first-column sequence and enumerates six other widths individually. The fixed TrureTuring result proves every height covered by C1.",
+  "source_digest": "e16302b19c5a78f2f072504e5612331a6dca87ead7e2def6420d7f893a77a786",
+  "target_id": "proposition"
+}
