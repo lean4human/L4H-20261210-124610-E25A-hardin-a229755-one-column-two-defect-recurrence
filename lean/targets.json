@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124610-E25A-hardin-a229755-one-column-two-defect-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)=T(n,1)$ be the one-column count defined below. Does the following recurrence hold over the integers for every natural number $n\\ge 10$?\n\n$$\n\\begin{aligned}\na(n)={}&12a(n-1)-57a(n-2)+136a(n-3)\\\\\n       &{}-171a(n-4)+108a(n-5)-27a(n-6).\n\\end{aligned}\n$$",
+          "title": "Hardin’s OEIS A229755 recurrence conjecture for one-column arrays with two defects",
+          "value": "The recurrence determines the subsequent counts of canonically colored paths with exactly two equal adjacent pairs from the initial values."
+        },
+        "zh": {
+          "statement": "令 $a(n)=T(n,1)$ 为下文定义的单列计数。对于每个自然数 $n\\ge 10$，下列整数递推式是否成立？\n\n$$\n\\begin{aligned}\na(n)={}&12a(n-1)-57a(n-2)+136a(n-3)\\\\\n       &{}-171a(n-4)+108a(n-5)-27a(n-6).\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A229755 单列双缺陷着色递推猜想",
+          "value": "这条递推式可由初值确定后续计数，计数对象是恰有两对相邻格子同色的规范着色路径。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229755, NAME (definition of T(n,k)) and FORMULA, “Empirical for column k”, k=1 line with n>9.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin’s OEIS entry records the recurrence as empirical. TrureTuring’s fixed Lean theorem KingTwoColumnOne.result proves the complete width-one line.",
+        "revision": "7e88d7c2de7661b6047a3b6632768f05cd035cea",
+        "sha256": "e16302b19c5a78f2f072504e5612331a6dca87ead7e2def6420d7f893a77a786"
+      },
+      "state": "preparing",
+      "target_digest": "17a7cb616551872f5664597ba55f446a822dadb059e21a8d9dd59372f02d6f8d"
+    }
+  }
 }
