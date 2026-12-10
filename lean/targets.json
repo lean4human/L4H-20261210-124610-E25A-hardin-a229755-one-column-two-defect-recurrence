@@ -24,6 +24,30 @@
           "value": "这条递推式可由初值确定后续计数，计数对象是恰有两对相邻格子同色的规范着色路径。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold includes n = 10 and its smallest lagged index is four. Only adjacent rows within the strip share a bond.",
+        "correspondence": {
+          "conclusion": "The equality is in the integers and uses coefficients 12, −57, 136, −171, 108 and −27 in increasing lag order.",
+          "correspondence": "The finite count subtype realizes the source NAME. The positive universal equality encodes the first FORMULA line term by term.",
+          "definitions": "The count is of canonical colorings of one free column, using labels zero through three, with exactly two equal adjacent pairs.",
+          "hypotheses": "For natural heights the printed n > 9 is the same premise as 10 ≤ n in the Lean target.",
+          "reviewer": "site-review-_9ds344VcsIeWSVGhy5CZ8AW4jromW8Y8H9Bx_iJHc8",
+          "scope": "This review covers C1 at width one. The recurrences at widths two through seven and the two-variable question have separate source coordinates.",
+          "source_statement": "OEIS A229755 NAME defines the count, and the first empirical FORMULA line supplies the recurrence at width one above height nine."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its count locally. The proof uses a width-one count equality to cite KingTwoColumnOne.result.",
+        "domains": "Colors belong to Fin 4, heights and lags use natural numbers, and recurrence arithmetic uses the integers.",
+        "evidence": {
+          "audit_sha256": "f74d25ce1fae1fa04fb8fcbcf7a134ea21e87097926c98c1036184491b83ed2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b69efaef7af120d71ef9cafc12e458cd15cec50764d78746d1a36a08d3d1daa8"
+        },
+        "nonvacuity": "Every height from ten onward meets the premise. A coloring starting with three zeros and alternating one and zero thereafter realizes two defects.",
+        "preparer": "site-publication-7e88d7c2de7661b6047a3b6632768f05cd035cea",
+        "reviewer": "site-review-_9ds344VcsIeWSVGhy5CZ8AW4jromW8Y8H9Bx_iJHc8",
+        "source_sha256": "e16302b19c5a78f2f072504e5612331a6dca87ead7e2def6420d7f893a77a786",
+        "target_digest": "17a7cb616551872f5664597ba55f446a822dadb059e21a8d9dd59372f02d6f8d"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "7e88d7c2de7661b6047a3b6632768f05cd035cea",
         "sha256": "e16302b19c5a78f2f072504e5612331a6dca87ead7e2def6420d7f893a77a786"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "17a7cb616551872f5664597ba55f446a822dadb059e21a8d9dd59372f02d6f8d"
     }
   }
